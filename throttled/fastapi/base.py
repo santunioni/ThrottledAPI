@@ -17,10 +17,10 @@ from throttled.strategies import Strategies
 class HTTPLimitExceeded(HTTPException):
     def __init__(self, exc: RateLimitExceeded, detail: Optional[str] = None):
         self.retry_after = exc.retry_after
-        super_kwargs = dict(
-            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            headers={"Retry-After": str(round(self.retry_after, 2))},
-        )
+        super_kwargs = {
+            "status_code": status.HTTP_429_TOO_MANY_REQUESTS,
+            "headers": {"Retry-After": str(round(self.retry_after, 2))},
+        }
         if detail is not None:
             super_kwargs["detail"] = detail
         super().__init__(**super_kwargs)

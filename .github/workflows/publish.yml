@@ -3,7 +3,7 @@ name: Test and Publish the package
 on:
   pull_request:
     branches:
-    - master
+    - main
   push:
     tags:
     - '*.*.*'
@@ -13,16 +13,16 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
-    - uses: actions/setup-python@v2
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
     - name: Formatting (pre-commit)
-      uses: pre-commit/action@v2.0.3
+      uses: pre-commit/action@v3.0.1
     - name: Setup poetry
-      run: |
-        pip install --upgrade pip
-        pip install poetry
+      run: pip install poetry
     - name: Install dependencies
-      run: poetry install
+      run: poetry install --all-extras
     - name: Type checking
       run: poetry run mypy .
     - name: Linting
@@ -35,36 +35,34 @@ jobs:
     - checks
     strategy:
       matrix:
-        python_version: [3.7, 3.8, 3.9]
-        fastapi_version: [0.65, 0.66, 0.67, 0.68, 0.69, '0.70', 0.71]
+        python_version: ['3.11', '3.12', '3.13', '3.14']
+        fastapi_resolution: [lowest-direct, highest]
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
-    - uses: actions/setup-python@v2
+    - uses: actions/checkout@v4
+    - uses: astral-sh/setup-uv@v6
       with:
-        python-version: ${{matrix.python_version}}
-    - name: Setup poetry
+        python-version: ${{ matrix.python_version }}
+    - name: Install the package and test dependencies
       run: |
-        pip install --upgrade pip
-        pip install poetry
-    - name: Install dependencies
-      run: |
-        poetry install
-        poetry run pip install fastapi==${{matrix.fastapi_version}}
+        uv venv
+        uv pip install --resolution ${{ matrix.fastapi_resolution }} ".[fastapi,redis]"
+        uv pip install pytest pytest-asyncio pytest-bdd pytest-randomly fakeredis assertpy httpx2
     - name: Testing
-      run: poetry run pytest tests
+      run: uv run --no-project pytest tests
 
   deploy:
     needs:
     - tests
+    if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
-    - uses: actions/setup-python@v2
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
     - name: Setup poetry
-      run: |
-        pip install --upgrade pip
-        pip install poetry
+      run: pip install poetry
     - name: Configure Token
       run: poetry config pypi-token.pypi ${{ secrets.PYPI_API_TOKEN }}
     - name: Build and Publish

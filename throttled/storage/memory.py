@@ -2,7 +2,6 @@
 This module defines in-memory storage for WindowManager's
 """
 
-
 import time
 from typing import MutableMapping, Optional
 

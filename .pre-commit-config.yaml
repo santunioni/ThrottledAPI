@@ -1,12 +1,12 @@
 repos:
 
 - repo: https://github.com/Lucas-C/pre-commit-hooks
-  rev: v1.1.13
+  rev: v1.5.6
   hooks:
   - id: remove-crlf
 
 - repo: https://github.com/pre-commit/pre-commit-hooks
-  rev: v4.2.0
+  rev: v6.0.0
   hooks:
   - id: check-yaml
   - id: check-toml
@@ -18,21 +18,22 @@ repos:
   - id: sort-simple-yaml
 
 - repo: https://github.com/macisamuele/language-formatters-pre-commit-hooks
-  rev: v2.3.0
+  rev: v2.17.0
   hooks:
   - id: pretty-format-toml
     args: [--autofix]
+    exclude: ^poetry\.lock$
   - id: pretty-format-yaml
-    args: [--autofix, --indent, '1']
+    args: [--autofix, --indent, '2']
 
 - repo: https://github.com/commitizen-tools/commitizen
-  rev: v2.24.0
+  rev: v4.21.1
   hooks:
   - id: commitizen
     stages: [commit-msg]
 
 - repo: https://github.com/myint/autoflake
-  rev: v1.4
+  rev: v2.4.0
   hooks:
   - id: autoflake
     name: 'autoflake: removes unused variables and imports.'
@@ -41,10 +42,10 @@ repos:
     args: [--in-place, --remove-all-unused-imports, --remove-unused-variables, --expand-star-imports, --ignore-init-module-imports]
     files: \.py$
     stages:
-    - merge-commit
+    - pre-merge-commit
 
 - repo: https://github.com/PyCQA/isort
-  rev: 5.10.1
+  rev: 9.0.2
   hooks:
   - id: isort
     name: 'isort: sorts import statements.'
@@ -54,7 +55,7 @@ repos:
     files: \.py$
 
 - repo: https://github.com/psf/black
-  rev: 22.3.0
+  rev: 26.12.0
   hooks:
   - id: black
     name: 'black: formats python code according to standards.'
@@ -63,7 +64,7 @@ repos:
     files: \.py$
 
 - repo: https://github.com/PyCQA/flake8
-  rev: 4.0.1
+  rev: 7.5.0
   hooks:
   - id: flake8
     name: 'flake8: combines PEP8 style checks and pyflakes for error checking.'

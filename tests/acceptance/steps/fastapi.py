@@ -65,7 +65,7 @@ def hit_limiter(client, number, context):
 
 @then("All responses are successful")
 def check_responses(context):
-    assert all(r.ok for r in context.responses)
+    assert all(r.is_success for r in context.responses)
 
 
 @then("The next hit is blocked by the limiter")

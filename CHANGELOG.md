@@ -1,3 +1,17 @@
+## 0.3.0 (2026-12-27)
+
+### BREAKING CHANGE
+
+- requires Python 3.11 or newer
+- the `fastapi` extra requires FastAPI 0.133+ and Starlette 1.3.1+ (Pydantic v2), which have the current security fixes
+- the `redis` extra requires redis 5+
+
+### Build
+
+- project metadata moved to the standard `[project]` table (poetry-core 2)
+- development tools updated (pytest 9, mypy 2, pylint 4, black 26, commitizen 4, pre-commit hooks)
+- CI tests Python 3.11 to 3.14 against the oldest and newest allowed FastAPI, and only publishes from tags
+
 ## 0.2.2 (2026-12-27)
 
 ### Fix

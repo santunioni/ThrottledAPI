@@ -3,7 +3,7 @@ name: Contributing checks
 on:
   pull_request:
     branches:
-    - master
+    - main
   push:
   workflow_dispatch:
 
@@ -11,16 +11,18 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
-    - uses: actions/setup-python@v2
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
     - name: Formatting (pre-commit)
-      uses: pre-commit/action@v2.0.3
+      uses: pre-commit/action@v3.0.1
     - name: Setup poetry
-      run: |
-        pip install --upgrade pip
-        pip install poetry
+      run: pip install poetry
     - name: Install dependencies
-      run: poetry install
+      run: poetry install --all-extras
     - name: Type checking
       run: poetry run mypy .
     - name: Linting

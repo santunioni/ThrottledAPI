@@ -25,8 +25,11 @@ Our `RedisStorage` implementation is an adapter for the famous [redis](https://g
 
 Just use your favorite python package manager. Here are two examples:
 
-- With pip: `pip install throttled`
-- With poetry: `poetry add throttled`
+- With pip: `pip install "throttled[fastapi]"`
+- With poetry: `poetry add "throttled[fastapi]"`
+
+Add the `redis` extra (`throttled[fastapi,redis]`) to use `RedisStorage`. Version 0.3.0 and later need Python 3.11+;
+use 0.2.2 on older Pythons.
 
 The package is in an early development stage. This means the API can change a lot along the way, before hitting 1.0.0,
 given community feedback. I recommend you pin the latest version that works for you when using the library for now.

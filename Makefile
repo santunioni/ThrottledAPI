@@ -13,7 +13,7 @@ test:
 checks: lint mypy test
 
 git-hooks:
-	@pre-commit run --all-files --hook-stage merge-commit
+	@pre-commit run --all-files --hook-stage pre-merge-commit
 
 push:
 	@poetry build
