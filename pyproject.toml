@@ -63,13 +63,13 @@ include = ["throttled/py.typed"]
 
 [tool.poetry.group.dev.dependencies]
 assertpy = "^1.1"
-black = ">=26"
+black = "^26.12"
 commitizen = { version = "^4.21", python = ">=3.11,<4.0" }
-devtools = ">=0.12"
+devtools = "^0.13"
 fakeredis = "^2.42"
 fastapi = ">=0.115"
-httpx2 = ">=2.18"
-isort = ">=6"
+httpx2 = "^2.18"
+isort = "^9.0"
 mypy = "^2.5"
 pre-commit = "^4.7"
 pylint = "^4.2"
@@ -78,7 +78,7 @@ pytest-asyncio = "^1.5"
 pytest-bdd = "^9.0"
 pytest-cov = "^7.1"
 pytest-randomly = "^5.1"
-redis = ">=5"
+redis = "^8.2"
 tox = "^4.71"
 
 [tool.pytest.ini_options]

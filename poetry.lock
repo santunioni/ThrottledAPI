@@ -495,7 +495,7 @@ description = "Python @deprecated decorator to deprecate old python classes, fun
 optional = false
 python-versions = ">=3.12"
 groups = ["dev"]
-markers = "python_version < \"4.0\" and python_version >= \"3.12\""
+markers = "python_version >= \"3.12\" and python_version < \"4.0\""
 files = [
     {file = "deprecated-3.0.1-py3-none-any.whl", hash = "sha256:eda314c115e8bc0fe52b90a6869e19240ac3cedb7449adfdba5981cf9ef693e1"},
     {file = "deprecated-3.0.1.tar.gz", hash = "sha256:2f5a9fecc9961e26462846cf1e57f73a612b1d0b79c27dceeed8de647beadcee"},
@@ -2252,4 +2252,4 @@ redis = ["redis"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11"
-content-hash = "ef1db8a3abd931a3f2cad91fe5f4805ad851bb0044ba0753e73500e9984ad8fa"
+content-hash = "de2c13caf2dc9e35cf9b77c1b6fbccbce749d2ceffce2b79bb9e67540dafc1fc"

@@ -1,0 +1,72 @@
+name: Weekly dependency updates
+
+on:
+  schedule:
+  - cron: 0 12 * * 1
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-updates
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
+    - name: Setup poetry
+      run: pip install poetry
+    - name: Update to the newest versions allowed by pyproject.toml (no majors)
+      run: poetry update
+    - name: Install dependencies
+      run: poetry install --all-extras
+    - name: Type checking
+      run: poetry run mypy .
+    - name: Linting
+      run: |
+        poetry run pylint --rcfile=.pylint.cfg throttled
+        poetry run pylint --rcfile=.pylint.cfg --disable=redefined-outer-name tests
+    - name: Testing
+      run: poetry run pytest tests
+    - name: Commit and tag a patch release
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+        if git diff --quiet poetry.lock; then
+          echo "No dependency updates"
+          exit 0
+        fi
+        old=$(cat VERSION)
+        new=$(python -c "v='$old'.split('.'); v[2]=str(int(v[2])+1); print('.'.join(v))")
+        sed -i "s/^${old}\$/${new}/" VERSION
+        sed -i "s/^__version__ = \"${old}\"/__version__ = \"${new}\"/" throttled/__init__.py
+        sed -i "s/^version = \"${old}\"/version = \"${new}\"/" pyproject.toml
+        printf '## %s (%s)\n\n### Fix\n\n- update dependencies to their newest patch and minor versions\n\n' "$new" "$(date -u +%F)" | cat - CHANGELOG.md > CHANGELOG.tmp
+        mv CHANGELOG.tmp CHANGELOG.md
+        git commit -am "fix(deps): weekly dependency updates ($new)"
+        git tag -a "$new" -m "$new"
+        git push origin HEAD:main "$new"
+    - name: Publish to PyPI if this version is not there yet
+      env:
+        PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+      run: |
+        version=$(cat VERSION)
+        status=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/throttled/$version/json")
+        if [ "$status" = "200" ]; then
+          echo "$version is already on PyPI"
+          exit 0
+        fi
+        if ! git rev-parse -q --verify "refs/tags/$version" >/dev/null; then
+          git tag -a "$version" -m "$version"
+          git push origin "$version"
+        fi
+        poetry config pypi-token.pypi "$PYPI_API_TOKEN"
+        poetry build
+        poetry publish
