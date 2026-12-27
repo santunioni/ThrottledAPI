@@ -1,3 +1,11 @@
+## 0.2.2 (2026-12-27)
+
+### Fix
+
+- the `fastapi` and `redis` extras now install FastAPI and redis
+- `requests` is only a test dependency, not a runtime one
+- refresh development dependencies to patched versions
+
 ## 0.2.1 (2022-02-20)
 
 ### Fix
